@@ -38,7 +38,7 @@ Each incident followed a structured 7-step triage lifecycle:
 
 | Incident ID | Alert Description | Host / User | Verdict | Severity | Disposition | Evidence / Screenshot |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **INCOO1O145** | Multiple Failed Logins (Brute Force) | `WKSTN-014` / `jsmith` | True Positive | **Critical** *(Escalated)* | Escalated | [`INCOO1O145.png`](./INCOO1O1455.png) |
+| **INCOO1O145** | Multiple Failed Logins (Brute Force) | `WKSTN-014` / `jsmith` | True Positive | **Critical** *(Escalated)* | Escalated | [`INCOO1O145.png`](./INCOO1O145.png) |
 | **INCOO1O146** | Ransomware Mass Encryption | `FIN-SRV-02` / `rpatel` | True Positive | **Critical** | Escalated | [`INCOO1O146.png`](./INCOO1O146.png) |
 | **INCOO1O147** | Outbound Connection to Malicious IP | `WKSTN-027` / `agupta` | True Positive | **High** | Escalated | [`INCOO1O147.png`](./INCOO1O147.png) |
 | **INCOO1O148** | Unusual Login Time (02:14 AM) | `LAPTOP-009` / `mlee` | Benign True Positive | **Low** | Closed | [`INCOO1O148.png`](./INCOO1O148.png**) |
