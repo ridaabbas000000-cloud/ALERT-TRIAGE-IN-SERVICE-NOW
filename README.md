@@ -54,5 +54,5 @@ Each incident followed a structured 7-step triage lifecycle:
 
 ## 👤 Author
 
-**Rida**
-* **GitHub:** [@ridaabbas000000](https://github.com/ridaabbas000000)
+**Your Name**
+* **GitHub:** (https://github.com/ridaabbas000000-cloud)
