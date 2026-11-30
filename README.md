@@ -1,58 +1,169 @@
-# 🛡️ SOC Alert Triage & Incident Management in ServiceNow
+# 🛡️ SOC Alert Triage & Incident Management
+### Splunk Enterprise | ServiceNow | SOC Level 1
 
-![Domain](https://img.shields.io/badge/Domain-SOC%20Alert%20Triage%20%26%20Incident%20Response-blue) ![SIEM](https://img.shields.io/badge/SIEM-Splunk%20Enterprise-orange) ![ITSM](https://img.shields.io/badge/ITSM-ServiceNow-green) ![Framework](https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-brightgreen)
+<p align="left">
+  <img src="https://img.shields.io/badge/Domain-Security%20Operations-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Role-SOC%20Analyst%20L1-red?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SIEM-Splunk-black?style=for-the-badge&logo=splunk" />
+  <img src="https://img.shields.io/badge/ITSM-ServiceNow-green?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Project-Simulated%20Lab-orange?style=for-the-badge" />
+</p>
 
 ---
 
 ## 📌 Project Overview
-This project documents an evidence-based **SOC Triage Workflow** simulating real-world security operation workflows. Alerts generated in **Splunk Enterprise** were correlated, analyzed, and managed through **ServiceNow** incident management.
 
-The objective was to execute a defensible, evidence-based triage workflow—moving from initial alert review to final disposition, supported by verified log telemetry and structured ITSM ticket documentation.
+This project demonstrates a hands-on Security Operations Center (SOC) Level 1 alert triage and incident management workflow using Splunk Enterprise and ServiceNow.
 
----
+AI-generated simulated security logs were used to develop five security incident scenarios. These scenarios were examined to understand suspicious activities, classify security alerts, assess incident severity, and document investigation findings.
 
-## 📁 Repository Structure
+Splunk Enterprise was used as the SIEM platform, while ServiceNow was used for incident management and documentation.
 
-* [**`README.md`**](./README.md) — Main project overview, triage methodology, and incident summary table
-* [**`INCOO1O145.png`**](./INCOO1O145.png) — Multiple Failed Logins ticket screenshot
- * [**`INCOO1O146.png`**](./INCOO1O146.png) — Ransomware Mass Encryption ticket screenshot
-* [**`INCOO1O147.png`**](./INCOO1O147.png) — Malicious IP Outbound Connection ticket screenshot
-* [**`INCOO1O148.png`**](./INCOO1O148.png) — Unusual Login Time ticket screenshot
- * [**`INCOO1O149.png`**](./INCOO1O149.png) — Encoded PowerShell Execution ticket screenshot
----
+The project focuses on understanding the responsibilities of a SOC L1 analyst throughout the alert triage and incident handling lifecycle.
 
-## 🔄 Triage Methodology
+## 🎯 Project Objectives
 
-Each incident followed a structured 7-step triage lifecycle:
-
-1. **Understand the Alert:** Review alert metadata, telemetry source, host asset, and user context.
-2. **Form a Hypothesis:** Determine whether the activity represents legitimate administrative/business actions, anomalous behavior, or active adversary behavior.
-3. **Investigate:** Gather supporting log evidence (authentication events, process execution, network connections, cross-alert correlation).
-4. **Reach a Verdict:** Classify the alert (True Positive, Benign True Positive, False Positive, or Insufficient Data).
-5. **Assign Severity:** Grade risk level based on asset criticality, potential impact, and confirmed post-exploitation activity.
-6. **Close or Escalate:** Close benign alerts with clear rationale, or escalate severe alerts for immediate containment.
-7. **Document:** Record full technical findings, timeline, and rationale inside ServiceNow
----
-
-## 📊 Alert Summary Table
-
-| Incident ID | Alert Description | Host / User | Verdict | Severity | Disposition | Evidence / Screenshot |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **INCOO1O145** | Multiple Failed Logins (Brute Force) | `WKSTN-014` / `jsmith` | True Positive | **Critical** *(Escalated)* | Escalated | [`INCOO1O145.png`](./INCOO1O145.png) |
-| **INCOO1O146** | Ransomware Mass Encryption | `FIN-SRV-02` / `rpatel` | True Positive | **Critical** | Escalated | [`INCOO1O146.png`](./INCOO1O146.png) |
-| **INCOO1O147** | Outbound Connection to Malicious IP | `WKSTN-027` / `agupta` | True Positive | **High** | Escalated | [`INCOO1O147.png`](./INCOO1O147.png) |
-| **INCOO1O148** | Unusual Login Time (02:14 AM) | `LAPTOP-009` / `mlee` | Benign True Positive | **Low** | Closed | [`INCOO1O148.png`](./INCOO1O148.png**) |
-| **INCOO1O149** | Suspicious Encoded PowerShell | `WKSTN-014` / `jsmith` | True Positive | **Critical** | Escalated | [`INCOO1O149.png`](./INCOO1O149.png) |
----
-
-## 🔗 Attack Chain Correlation Note
-
-* **INCOO1O145 & INCOO1O149 Correlation:** `INCOO1O145` (12 failed logins followed by successful authentication) and `INC0010149` (encoded PowerShell execution) occurred on the same host (`WKSTN-014`) and user (`jsmith`). 
-* Correlating these alerts revealed a **multi-stage attack chain** (Initial Access via Brute Force ➔ Execution via Malicious Script Download), raising the severity of the initial access alert to **Critical**.
+- Understand the SOC L1 alert triage lifecycle.
+- Work with simulated security event data.
+- Understand SIEM-based security monitoring using Splunk.
+- Analyse suspicious activities and potential threats.
+- Classify security alerts based on investigation findings.
+- Assess incident severity and priority.
+- Document security incidents using ServiceNow.
+- Understand incident escalation and closure procedures.
+- Recognise relationships between multiple security events.
 
 ---
 
-## 👤 Author
+## 🛠️ Tools & Technologies
+
+| Category | Tools | Purpose |
+|---|---|---|
+| SIEM | Splunk Enterprise | Security event monitoring and log analysis |
+| ITSM | ServiceNow | Incident management and documentation |
+| Log Data | AI-generated simulated logs | Security event scenarios for investigation |
+
+---
+
+## 🔍 Simulated Security Incident Scenarios
+
+Five security incident scenarios were created using simulated security log data.
+
+| Incident ID | Security Scenario | Classification | Severity | Disposition |
+|---|---|---|---|---|
+| INCOO1O145 | Multiple Failed Logins (Brute Force) | True Positive | Critical | Escalated |
+| INCOO1O146 | Ransomware Mass Encryption | True Positive | Critical | Escalated |
+| INCOO1O147 | Outbound Connection to Malicious IP | True Positive | High | Escalated |
+| INCOO1O148 | Unusual Login Time | Benign True Positive | Low | Closed |
+| INCOO1O149 | Suspicious Encoded PowerShell Execution | True Positive | Critical | Escalated |
+
+---
+
+## 🔄 SOC Alert Triage Methodology
+
+Each scenario followed a structured seven-step SOC alert triage workflow.
+
+**1. Alert Review**
+
+Reviewed the alert description, affected host, user information, and available event details.
+
+**2. Initial Assessment**
+
+Identified potentially suspicious behaviour and determined whether further investigation was required.
+
+**3. Investigation**
+
+Examined the available simulated security event information to understand the activity and identify potential threats.
+
+**4. Alert Classification**
+
+Classified the alerts based on the investigation findings, including True Positive and Benign True Positive.
+
+**5. Severity Assessment**
+
+Evaluated the potential impact and assigned an appropriate severity level.
+
+**6. Incident Disposition**
+
+Determined whether the incident required escalation or could be closed based on the findings.
+
+**7. Documentation**
+
+Documented incident details, classification, severity, and investigation findings in ServiceNow.
+
+---
+
+## 🔗 Incident Correlation
+
+Two simulated security incidents involved the same host and user:
+
+- **INCOO1O145:** Multiple failed login attempts followed by successful authentication.
+- **INCOO1O149:** Suspicious encoded PowerShell execution.
+
+Both scenarios involved:
+
+- **Host:** `WKSTN-014`
+- **User:** `jsmith`
+
+Examining these related scenarios demonstrates the importance of correlating security events to identify potentially suspicious activity across multiple stages of an attack.
+
+---
+
+## 📸 ServiceNow Incident Documentation
+
+The following screenshots demonstrate the incident records documented in ServiceNow during the project.
+
+### 1. Multiple Failed Logins – Brute Force
+
+![Multiple Failed Logins](./INCOO1O145.png)
+
+### 2. Ransomware Mass Encryption
+
+![Ransomware Mass Encryption](./INCOO1O146.png)
+
+### 3. Malicious Outbound IP Connection
+
+![Malicious Outbound IP](./INCOO1O147.png)
+
+### 4. Unusual Login Time
+
+![Unusual Login Time](./INCOO1O148.png)
+
+### 5. Suspicious Encoded PowerShell Execution
+
+![Suspicious PowerShell Execution](./INCOO1O149.png)
+
+---
+
+## 📚 Key Learnings
+
+- SOC L1 alert triage and incident handling procedures.
+- SIEM-based security monitoring concepts.
+- Working with Splunk Enterprise.
+- Analysing simulated security event information.
+- Identifying common security incident scenarios.
+- True Positive and Benign True Positive classifications.
+- Incident severity assessment and escalation.
+- ServiceNow incident management and documentation.
+- Correlating related security events.
+- Structured security investigation and reporting.
+
+---
+
+## ⚠️ Project Disclaimer
+
+This project was developed for educational and practical learning purposes.
+
+The security logs used in this project were AI-generated simulated data and do not represent actual production security incidents.
+
+Splunk Enterprise and ServiceNow were used as learning tools. This project does not claim automated Splunk-to-ServiceNow integration or production SOC experience.
+
+---
+
+## 👩‍💻 Author
 
 **Rida Abbas**
-* **GitHub:** (https://github.com/ridaabbas000000-cloud)
+
+Aspiring SOC Analyst | Cybersecurity
+
+[![GitHub](https://img.shields.io/badge/GitHub-ridaabbas000000--cloud-black?style=for-the-badge&logo=github)](https://github.com/ridaabbas000000-cloud)
